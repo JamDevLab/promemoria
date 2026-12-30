@@ -90,9 +90,10 @@ class Store(private val dir: File) {
         val ls = o.optJSONArray("log")?.let { a -> (0 until a.length()).map { Json.logEntry(a.getJSONObject(it)) } } ?: emptyList()
         var next = maxOf(0L, rs0.maxOfOrNull { it.id } ?: 0L, ls.maxOfOrNull { it.reminderId } ?: 0L) + 1
         val rs = rs0.map { if (it.id > 0 && seen.add(it.id)) it else it.copy(id = next++).also { n -> seen.add(n.id) } }
+        val ts = o.optJSONArray("templates")?.let { a -> (0 until a.length()).map { Json.template(a.getJSONObject(it)) } }
         write(remindersFile, rs, Json::toJson)
         write(logFile, ls, Json::toJson)
-        o.optJSONArray("templates")?.let { a -> saveTemplates((0 until a.length()).map { Json.template(a.getJSONObject(it)) }) }
+        ts?.let(::saveTemplates)
         write(pendingFile, emptyList<Pending>(), Json::toJson)
         dropPostponed { true }
         return rs.size

@@ -1,9 +1,9 @@
-<p><b>ProMemoria</b> reminds you of tasks and medication, once or on a schedule. It rings like an alarm clock until you answer, and the lock screen shows nothing private unless you allow it.</p>
+<p><b>ProMemoria</b> reminds you of tasks and medication, once or on a schedule. It rings like an alarm clock and repeats up to 12 times if you do not answer. The lock screen shows nothing private unless you allow it.</p>
 
 <p><b>Features</b></p>
 <ul>
 <li>One-off, daily, weekday, monthly and yearly reminders, also every few days, with several times per day</li>
-<li>Full-screen alarm or plain notification, repeated until you confirm</li>
+<li>Full-screen alarm or plain notification, repeated until you confirm, at most 12 times</li>
 <li>Own sound per reminder, or vibration only</li>
 <li>Medication: dose, stock with refill warning, next dose a set number of hours after the last one</li>
 <li>Pause until a date, cover name for the lock screen</li>

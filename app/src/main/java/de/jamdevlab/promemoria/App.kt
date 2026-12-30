@@ -15,5 +15,6 @@ class App : Application() {
         // Cheap insurance: whenever the process starts, make sure every next alert is planned.
         Engine.catchUp(this) // a missed alarm (process killed, phone off) is fired once instead of lost
         Scheduler(this).rescheduleAll()
+        Engine.resume(this)
     }
 }

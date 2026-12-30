@@ -6,6 +6,14 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Behoben
+
+- Eine Dosis, die bei ausgeschaltetem Handy verpasst wurde, klingelt jetzt auch dann, wenn eine frühere Dosis derselben Erinnerung noch offen ist.
+- Verschobene Dosen und Wiederholungen werden neu geplant, wenn du die App nach „Beenden erzwingen“ öffnest. Vorher blieben sie stumm.
+- Eine Sicherung mit beschädigter Vorlage ersetzt nicht mehr Erinnerungen und Verlauf, bevor der Import abbricht. Ungültige Einstellungen in einer Sicherung werden übersprungen.
+- Schlägt ein Import oder CSV-Export fehl, steht dort nicht mehr „Sicherung fehlgeschlagen“, sondern was fehlgeschlagen ist.
+- App und Beschreibungen nennen jetzt die Grenzen: Eine Meldung wiederholt sich höchstens 12-mal, und ein Alarm klingelt jedes Mal bis zu 10 Minuten.
+
 ## [0.1.0] - 2026-12-30
 
 Erste öffentliche Version.
