@@ -1,0 +1,1 @@
+- A dose that is still open when the time zone changes no longer rings a second time, and its answer counts for the planned time.

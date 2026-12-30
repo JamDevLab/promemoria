@@ -6,6 +6,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-30
+
 ### Fixed
 
 - A dose that is still open when the time zone changes no longer rings a second time at the new local time, and its answer goes to the planned time instead of counting as an extra.
@@ -39,6 +41,7 @@ First public release.
 - Backup of reminders, history, templates and settings to a JSON file, with import.
 - Light, dark and system theme with preset or own colors, screen reader support, English and German.
 
-[Unreleased]: https://github.com/JamDevLab/promemoria/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/JamDevLab/promemoria/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/JamDevLab/promemoria/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/JamDevLab/promemoria/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/JamDevLab/promemoria/releases/tag/v0.1.0

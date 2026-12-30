@@ -6,6 +6,8 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-30
+
 ### Behoben
 
 - Eine Dosis, die beim Wechsel der Zeitzone noch offen ist, klingelt nicht noch einmal zur neuen Ortszeit. Die Antwort zählt für die geplante Zeit und nicht mehr als Extra.
@@ -39,6 +41,7 @@ Erste öffentliche Version.
 - Sicherung von Erinnerungen, Verlauf, Vorlagen und Einstellungen in eine JSON-Datei, mit Import.
 - Helles, dunkles und System-Design mit Farbvorgaben oder eigener Farbe, Unterstützung für Bildschirmleser, Deutsch und Englisch.
 
-[Unreleased]: https://github.com/JamDevLab/promemoria/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/JamDevLab/promemoria/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/JamDevLab/promemoria/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/JamDevLab/promemoria/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/JamDevLab/promemoria/releases/tag/v0.1.0
