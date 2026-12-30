@@ -38,7 +38,10 @@ object Engine {
             val after = ZonedDateTime.ofInstant(Instant.ofEpochMilli(maxOf(now, scheduledAt)), ZoneId.systemDefault())
             scheduler.scheduleNext(r, after)
         }
-        if (store.log().answer(id, scheduledAt) != null || store.pending(id)?.scheduledAt == scheduledAt) return
+        val open = store.pending(id)?.scheduledAt
+        if (store.log().answer(id, scheduledAt) != null || open == scheduledAt) return
+        // Travelling west brings earlier times of the day back: they must not replace the later one that is already open.
+        if (since == 0L && open != null && open > scheduledAt) return
         if (store.postponed().any { it.reminderId == id && it.scheduledAt == scheduledAt }) return // rings later
         // A snoozed earlier time keeps its own alarm instead of being replaced by this one.
         store.pending(id)?.takeIf { it.snoozedUntil > now }?.let { store.postpone(it); scheduler.cancelNag(id); scheduler.schedulePostponed(id) }

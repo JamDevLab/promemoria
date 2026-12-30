@@ -93,7 +93,7 @@ object Notifier {
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setVisibility(if (neutral) NotificationCompat.VISIBILITY_PRIVATE else NotificationCompat.VISIBILITY_PUBLIC)
             .setPublicVersion(pub)
-            .setWhen(scheduledAt).setShowWhen(true)
+            .setWhen(minOf(scheduledAt, System.currentTimeMillis())).setShowWhen(true)
             // An alarm stays until answered; a notification only if the user asked for "not swipe-away-able".
             // Android 14 lets users dismiss even ongoing ones, so the nag re-posts it.
             .setOngoing(alarm || r.ongoing)

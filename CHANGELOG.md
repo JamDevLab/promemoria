@@ -6,6 +6,10 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Fixed
+
+- A dose that is still open when the time zone changes no longer rings a second time at the new local time, and its answer goes to the planned time instead of counting as an extra.
+
 ## [0.1.1] - 2026-12-30
 
 ### Fixed
