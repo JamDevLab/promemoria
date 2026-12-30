@@ -1,0 +1,4 @@
+- A dose missed while the phone was off now rings even if an earlier one is still open.
+- Postponed doses and repeats are planned again when you open the app after "Force stop".
+- A damaged backup no longer replaces your data, and a failed import has its own message.
+- The app states the limits: at most 12 repeats, up to 10 minutes of sound each time.
