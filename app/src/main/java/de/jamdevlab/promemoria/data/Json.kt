@@ -116,7 +116,7 @@ object Json {
 
     fun toJson(e: LogEntry): JSONObject = JSONObject()
         .put("id", e.reminderId).put("scheduledAt", e.scheduledAt).put("action", e.action.name).put("at", e.at).put("extra", e.extra)
-        .put("local", java.time.LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(e.scheduledAt), java.time.ZoneId.systemDefault()).toString())
+        .put("local", local(e.scheduledAt))
         .putOpt("title", e.title).putOpt("dose", e.dose)
         .apply { if (e.note.isNotEmpty()) put("note", e.note); if (e.amount != 1) put("amount", e.amount) }
 
@@ -125,15 +125,28 @@ object Json {
     fun logEntry(o: JSONObject): LogEntry {
         val raw = o.optLong("scheduledAt"); val at = o.optLong("at")
         val extra = if (o.has("extra")) o.optBoolean("extra") else de.jamdevlab.promemoria.core.Stats.isExtra(raw, at)
-        val planned = if (extra) raw else runCatching { java.time.LocalDateTime.parse(o.optString("local")).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() }.getOrDefault(raw)
+        val planned = if (extra) raw else plannedHere(o, raw)
         return LogEntry(o.optLong("id"), planned, enumOr(o.optString("action"), Action.TAKEN), at, extra,
             if (o.has("title")) o.optString("title") else null, if (o.has("dose")) o.optString("dose") else null, o.optString("note"), o.optInt("amount", 1).coerceAtLeast(0))
     }
 
-    fun toJson(p: Pending): JSONObject = JSONObject()
-        .put("id", p.reminderId).put("scheduledAt", p.scheduledAt).put("nagCount", p.nagCount).put("snoozedUntil", p.snoozedUntil).put("since", p.since)
+    private fun local(ms: Long) = java.time.LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(ms), java.time.ZoneId.systemDefault()).toString()
+    private fun plannedHere(o: JSONObject, raw: Long) =
+        runCatching { java.time.LocalDateTime.parse(o.optString("local")).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() }.getOrDefault(raw)
 
-    fun pending(o: JSONObject) = Pending(o.optLong("id"), o.optLong("scheduledAt"), o.optInt("nagCount"), o.optLong("snoozedUntil"), o.optLong("since"))
+    fun toJson(p: Pending): JSONObject = JSONObject()
+        .put("id", p.reminderId).put("scheduledAt", p.scheduledAt).put("local", local(p.scheduledAt)).put("nagCount", p.nagCount).put("snoozedUntil", p.snoozedUntil).put("since", p.since)
+
+    /**
+     * In another time zone an open dose still stands for its clock time, or that time would ring again; [Pending.since] keeps the
+     * moment it rang. [wallClock] false = planned from the last answer, so it has no clock time to follow.
+     */
+    fun pending(o: JSONObject, wallClock: Boolean = true): Pending {
+        val raw = o.optLong("scheduledAt")
+        val planned = if (wallClock) plannedHere(o, raw) else raw
+        val since = o.optLong("since").let { if (it == 0L && planned != raw) raw else it }
+        return Pending(o.optLong("id"), planned, o.optInt("nagCount"), o.optLong("snoozedUntil"), since)
+    }
 
     private inline fun <reified E : Enum<E>> enumOr(name: String, default: E): E =
         enumValues<E>().firstOrNull { it.name == name } ?: default

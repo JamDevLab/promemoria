@@ -60,7 +60,8 @@ class Store(private val dir: File) {
     @Synchronized fun replaceLog(old: LogEntry, new: LogEntry) = write(logFile, log().map { if (it == old) new else it }, Json::toJson)
     @Synchronized fun addLog(e: LogEntry) = write(logFile, log() + e, Json::toJson)
 
-    @Synchronized fun pending(): List<Pending> = read(pendingFile, Json::pending, Json::toJson)
+    private fun openDose(o: org.json.JSONObject) = Json.pending(o, wallClock = reminder(o.optLong("id"))?.afterConfirmHours == 0)
+    @Synchronized fun pending(): List<Pending> = read(pendingFile, ::openDose, Json::toJson)
     @Synchronized fun pending(id: Long): Pending? = pending().firstOrNull { it.reminderId == id }
     @Synchronized fun setPending(p: Pending) =
         write(pendingFile, pending().filter { it.reminderId != p.reminderId } + p, Json::toJson)
@@ -68,7 +69,7 @@ class Store(private val dir: File) {
         write(pendingFile, pending().filter { it.reminderId != id }, Json::toJson)
 
     /** Times put off until later while no alert of theirs is showing, so another time of the same reminder can ring meanwhile. */
-    @Synchronized fun postponed(): List<Pending> = read(postponedFile, Json::pending, Json::toJson)
+    @Synchronized fun postponed(): List<Pending> = read(postponedFile, ::openDose, Json::toJson)
     @Synchronized fun postpone(p: Pending) =
         write(postponedFile, postponed().filterNot { it.reminderId == p.reminderId && it.scheduledAt == p.scheduledAt } + p, Json::toJson)
     @Synchronized fun dropPostponed(which: (Pending) -> Boolean) { if (postponed().any(which)) write(postponedFile, postponed().filterNot(which), Json::toJson) }
@@ -99,7 +100,7 @@ class Store(private val dir: File) {
         return rs.size
     }
 
-    // Parsed files, so a screen or an alarm does not re-read the whole log each time. The log depends on the time zone (see Json.logEntry).
+    // Parsed files, so a screen or an alarm does not re-read the whole log each time. Log and open doses depend on the time zone (see Json).
     private val cache = HashMap<File, List<*>>()
     private var cacheZone = java.time.ZoneId.systemDefault()
 

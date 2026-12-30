@@ -6,6 +6,10 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Behoben
+
+- Eine Dosis, die beim Wechsel der Zeitzone noch offen ist, klingelt nicht noch einmal zur neuen Ortszeit. Die Antwort zählt für die geplante Zeit und nicht mehr als Extra.
+
 ## [0.1.1] - 2026-12-30
 
 ### Behoben
