@@ -6,6 +6,13 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Fixed
+
+- A dose that was missed while the phone was off now rings even if an earlier dose of the same reminder is still open.
+- Postponed doses and repeats are planned again when the app opens after "Force stop". Before, they stayed silent.
+- A backup with a damaged template no longer replaces reminders and history before the import fails. Invalid settings in a backup are skipped.
+- The app and its descriptions now state the limits: an alert repeats at most 12 times, and an alarm sounds for up to 10 minutes each time.
+
 ## [0.1.0] - 2026-12-30
 
 First public release.

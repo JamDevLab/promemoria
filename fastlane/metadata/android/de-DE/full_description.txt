@@ -1,9 +1,9 @@
-<p><b>ProMemoria</b> erinnert dich an Aufgaben und Medikamente, einmalig oder nach Plan. Die App klingelt wie ein Wecker, bis du antwortest. Der Sperrbildschirm zeigt nichts Privates, solange du es nicht erlaubst.</p>
+<p><b>ProMemoria</b> erinnert dich an Aufgaben und Medikamente, einmalig oder nach Plan. Die App klingelt wie ein Wecker und wiederholt sich bis zu 12-mal, wenn du nicht antwortest. Der Sperrbildschirm zeigt nichts Privates, solange du es nicht erlaubst.</p>
 
 <p><b>Funktionen</b></p>
 <ul>
 <li>Einmalige, tägliche, monatliche und jährliche Erinnerungen, an bestimmten Wochentagen oder alle paar Tage, mit mehreren Uhrzeiten pro Tag</li>
-<li>Vollbild-Alarm oder einfache Benachrichtigung, wiederholt bis zur Bestätigung</li>
+<li>Vollbild-Alarm oder einfache Benachrichtigung, wiederholt bis zur Bestätigung, höchstens 12-mal</li>
 <li>Eigener Ton pro Erinnerung oder nur Vibration</li>
 <li>Medikamente: Dosis, Vorrat mit Nachfüll-Warnung, nächste Einnahme eine feste Zahl von Stunden nach der letzten</li>
 <li>Pause bis zu einem Datum, Ersatzname für den Sperrbildschirm</li>

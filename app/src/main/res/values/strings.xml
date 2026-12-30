@@ -118,7 +118,7 @@
     </plurals>
     <string name="backup_confirm">Replace all reminders and history on this phone with the backup?</string>
     <string name="switch_nag">Keep reminding</string>
-    <string name="nag_sub">every %1$s min until confirmed</string>
+    <string name="nag_sub">every %1$s min until confirmed, at most 12 times</string>
     <string name="btn_remove">Remove</string>
     <string name="group_overdue">%1$s · overdue</string>
     <string name="chip_all">All</string>

@@ -118,7 +118,7 @@
     </plurals>
     <string name="backup_confirm">Alle Erinnerungen und den Verlauf auf diesem Handy durch die Sicherung ersetzen?</string>
     <string name="switch_nag">Nachhaken</string>
-    <string name="nag_sub">alle %1$s Min, bis bestätigt</string>
+    <string name="nag_sub">alle %1$s Min, bis bestätigt, höchstens 12-mal</string>
     <string name="btn_remove">Entfernen</string>
     <string name="group_overdue">%1$s · überfällig</string>
     <string name="chip_all">Alle</string>

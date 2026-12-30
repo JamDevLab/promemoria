@@ -14,7 +14,7 @@
 
 </div>
 
-ProMemoria ist eine Android-App, die an Aufgaben und Medikamente erinnert, einmalig oder nach Plan. Sie klingelt wie ein Wecker, bis du antwortest, auch nach einem Neustart. Auf dem Sperrbildschirm steht standardmäßig nur, dass etwas ansteht, aber nicht was.
+ProMemoria ist eine Android-App, die an Aufgaben und Medikamente erinnert, einmalig oder nach Plan. Sie klingelt wie ein Wecker und wiederholt sich bis zu 12-mal, wenn du nicht antwortest, auch nach einem Neustart. Auf dem Sperrbildschirm steht standardmäßig nur, dass etwas ansteht, aber nicht was.
 
 <p>
   <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/1.png" width="200" alt="Heute">
@@ -30,7 +30,7 @@ ProMemoria ist eine Android-App, die an Aufgaben und Medikamente erinnert, einma
 ## Funktionen
 
 - **Zeitpläne**: einmalig, täglich, an Wochentagen, monatlich, jährlich oder alle n Tage, mit mehreren Uhrzeiten pro Tag.
-- **Alarm oder Benachrichtigung**: Vollbild-Alarm oder einfache Benachrichtigung, alle paar Minuten wiederholt, bis du bestätigst. Jede Erinnerung kann einen eigenen Ton haben oder nur vibrieren.
+- **Alarm oder Benachrichtigung**: Vollbild-Alarm oder einfache Benachrichtigung, alle paar Minuten wiederholt, bis du bestätigst, höchstens 12-mal. Ein Alarm klingelt jedes Mal bis zu 10 Minuten. Jede Erinnerung kann einen eigenen Ton haben oder nur vibrieren.
 - **Medikamente**: Dosis, Vorrat mit Nachfüll-Warnung und „X Stunden nach Bestätigung wiederholen“.
 - **Nur dieses Mal**: Tippe auf einen Eintrag, um ihn zu verschieben, auszulassen oder Uhrzeit, Dosis, Anzahl und Notiz zu ändern.
 - **Pause**: setzt eine Erinnerung bis zu einem Datum aus, zum Beispiel im Urlaub.

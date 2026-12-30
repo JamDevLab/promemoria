@@ -14,7 +14,7 @@
 
 </div>
 
-ProMemoria is an Android app that reminds you of tasks and medication, once or on a schedule. It rings like an alarm clock until you answer, also after a reboot. By default the lock screen only says that something is due, not what.
+ProMemoria is an Android app that reminds you of tasks and medication, once or on a schedule. It rings like an alarm clock and repeats up to 12 times if you do not answer, also after a reboot. By default the lock screen only says that something is due, not what.
 
 <p>
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Today">
@@ -30,7 +30,7 @@ ProMemoria is an Android app that reminds you of tasks and medication, once or o
 ## Features
 
 - **Schedules**: one-off, daily, on weekdays, monthly, yearly or every n days, with several times per day.
-- **Alarm or notification**: full-screen alarm or plain notification, repeated every few minutes until you confirm. Each reminder can have its own sound or only vibrate.
+- **Alarm or notification**: full-screen alarm or plain notification, repeated every few minutes until you confirm, at most 12 times. An alarm sounds for up to 10 minutes each time. Each reminder can have its own sound or only vibrate.
 - **Medication**: dose, stock with a refill warning, and "repeat X hours after confirmation".
 - **Just this once**: tap an entry to postpone or skip it, or to change its time, dose, amount or note.
 - **Pause**: stop a reminder until a date, for example during a holiday.
