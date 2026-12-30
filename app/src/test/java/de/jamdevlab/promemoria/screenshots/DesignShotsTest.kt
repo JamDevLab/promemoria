@@ -53,7 +53,7 @@ class DesignShotsTest {
         org.robolectric.shadows.ShadowAlarmManager.setCanScheduleExactAlarms(true)
         val m = AppModel(ctx)
         if (m.reminders.isEmpty()) {
-            m.save(Reminder(title = "Ibuprofen", dose = if (en) "1 tablet · 400 mg" else "1 Tbl. · 400 mg", kind = Kind.MEDICATION, isPrivate = false, times = listOf(LocalTime.of(8, 0), LocalTime.of(20, 0)), stock = 24, startDate = java.time.LocalDate.now().minusDays(7)))
+            m.save(Reminder(title = "Magnesium", dose = if (en) "1 tablet" else "1 Tablette", kind = Kind.MEDICATION, isPrivate = false, times = listOf(LocalTime.of(8, 0), LocalTime.of(20, 0)), stock = 24, startDate = java.time.LocalDate.now().minusDays(7)))
             m.save(Reminder(title = if (en) "Take out trash" else "Müll rausbringen", isPrivate = false, times = listOf(LocalTime.of(18, 30)), color = 0xFF1F7A6F.toInt(), startDate = java.time.LocalDate.now().minusDays(7)))
             m.save(Reminder(title = "Vitamin D", dose = if (en) "2000 IU" else "2000 IE", kind = Kind.MEDICATION, isPrivate = false, times = listOf(LocalTime.of(20, 30)), color = 0xFF9A5B00.toInt(), stock = 6, startDate = java.time.LocalDate.now().minusDays(7)))
             val zone = java.time.ZoneId.systemDefault()
@@ -97,7 +97,7 @@ class DesignShotsTest {
     @Test fun editorBigFont() { org.robolectric.RuntimeEnvironment.setFontScale(2f); shot("a11y-editor") { EditorScreen(it, 1) {} } }
 
     // New views, checked by eye only.
-    private fun ended() = Reminder(title = "Antibiotikum", dose = "1 Tbl.", kind = Kind.MEDICATION, isPrivate = false, times = listOf(LocalTime.of(8, 0), LocalTime.of(20, 0)), note = "Mit Wasser", startDate = java.time.LocalDate.now().minusDays(20), endDate = java.time.LocalDate.now().minusDays(10))
+    private fun ended() = Reminder(title = "Vitamin C", dose = "1 Tbl.", kind = Kind.MEDICATION, isPrivate = false, times = listOf(LocalTime.of(8, 0), LocalTime.of(20, 0)), note = "Mit Wasser", startDate = java.time.LocalDate.now().minusDays(20), endDate = java.time.LocalDate.now().minusDays(10))
     @Test fun archive() = shot("archive") { m -> ArchiveScreen(m, ended(), {}, {}) {} }
     @Test fun archiveDark() = shot("archive-dark", dark = true) { m -> ArchiveScreen(m, ended(), {}, {}) {} }
 

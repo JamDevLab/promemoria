@@ -31,7 +31,7 @@ class StoreTest {
     @get:Rule val tmp = TemporaryFolder()
 
     private val full = Reminder(
-        title = "Ibuprofen", dose = "400 mg", kind = Kind.MEDICATION,
+        title = "Magnesium", dose = "400 mg", kind = Kind.MEDICATION,
         times = listOf(LocalTime.of(8, 0), LocalTime.of(20, 30)), repeat = Repeat.WEEKDAYS,
         weekdays = setOf(DayOfWeek.MONDAY, DayOfWeek.SUNDAY), startDate = LocalDate.parse("2026-03-01"),
         endDate = LocalDate.parse("2026-12-31"), pausedUntil = LocalDate.parse("2026-04-01"),

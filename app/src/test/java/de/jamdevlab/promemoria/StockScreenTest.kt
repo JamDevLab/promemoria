@@ -24,11 +24,11 @@ class StockScreenTest {
         val m = AppModel(ApplicationProvider.getApplicationContext<Context>())
         compose.setContent { PmTheme(1) { StockScreen(m, {}) { opened = it } } }
         compose.onNodeWithText("Kein Vorrat erfasst").assertExists()
-        m.save(de.jamdevlab.promemoria.core.Reminder(title = "Ibu", stock = 3, stockWarnAt = 7))
-        compose.onNodeWithText("Ibu").assertExists()
+        m.save(de.jamdevlab.promemoria.core.Reminder(title = "Magnesium", stock = 3, stockWarnAt = 7))
+        compose.onNodeWithText("Magnesium").assertExists()
         compose.onNodeWithText("1 zum Nachfüllen").assertExists()
-        compose.onNodeWithText("Ibu").performClick()
-        assert(opened == m.reminders.first { it.title == "Ibu" }.id)
+        compose.onNodeWithText("Magnesium").performClick()
+        assert(opened == m.reminders.first { it.title == "Magnesium" }.id)
         compose.onNodeWithText("Archiv").assertDoesNotExist()
     }
 }
