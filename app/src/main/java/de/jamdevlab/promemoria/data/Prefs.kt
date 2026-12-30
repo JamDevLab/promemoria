@@ -80,12 +80,17 @@ class Prefs(ctx: Context) {
         set(v) = p.edit().putInt("alarmVolume", v).apply()
 
     // Device-specific state (lastSeen, list filters) stays out of the backup.
-    private val backupKeys = setOf("confirmDelete", "alarmClockMode", "neutralLock", "secureScreen", "discreet", "theme", "accent", "defaultColor", "packSizes", "alarmVolume")
+    private val flags = setOf("confirmDelete", "alarmClockMode", "neutralLock", "secureScreen", "discreet")
+    private val numbers = mapOf("theme" to 0..2, "accent" to de.jamdevlab.promemoria.core.PRESET_COLORS.indices, "defaultColor" to Int.MIN_VALUE..Int.MAX_VALUE, "alarmVolume" to 0..100)
+    private val backupKeys = flags + numbers.keys + "packSizes"
     private companion object { @Volatile var moved = false }
 
     fun toJson() = org.json.JSONObject().apply { p.all.filterKeys { it in backupKeys }.forEach { (k, v) -> put(k, v) } }
+    /** Skips values of the wrong type or range: stored once, they would crash the app at every start. */
     fun fromJson(o: org.json.JSONObject) = p.edit().apply {
-        backupKeys.filter(o::has).forEach { k -> when (val v = o.get(k)) { is Boolean -> putBoolean(k, v); is Int -> putInt(k, v); is String -> putString(k, v) } }
+        flags.forEach { k -> (o.opt(k) as? Boolean)?.let { putBoolean(k, it) } }
+        numbers.forEach { (k, range) -> (o.opt(k) as? Int)?.takeIf { it in range }?.let { putInt(k, it) } }
+        (o.opt("packSizes") as? String)?.let { putString("packSizes", it) }
     }.apply()
 }
 

@@ -148,6 +148,14 @@ class StoreTest {
         assertEquals(a.templates(), b.templates())
     }
 
+    @Test fun backupWithABadTemplateChangesNothing() {
+        val s = Store(tmp.newFolder())
+        val kept = s.save(Reminder(title = "kept"))
+        val r = runCatching { s.importJson("""{"app":"promemoria","reminders":[],"log":[],"templates":["broken"]}""") }
+        assertTrue(r.isFailure)
+        assertEquals(listOf(kept), s.reminders())
+    }
+
     @Test fun oldTemplatesWithoutIdGetStableIds() {
         val dir = tmp.newFolder()
         File(dir, "templates.json").writeText("""[{"name":"A","kind":"TASK","repeat":"DAILY","alert":"ALARM"},{"name":"A","kind":"TASK","repeat":"DAILY","alert":"ALARM"}]""")
