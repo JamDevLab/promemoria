@@ -1,0 +1,4 @@
+- Eine bei ausgeschaltetem Handy verpasste Dosis klingelt jetzt auch, wenn eine frühere noch offen ist.
+- Verschobene Dosen und Wiederholungen werden neu geplant, wenn du die App nach „Beenden erzwingen“ öffnest.
+- Eine beschädigte Sicherung ersetzt deine Daten nicht mehr, und ein fehlgeschlagener Import hat eine eigene Meldung.
+- Die App nennt die Grenzen: höchstens 12 Wiederholungen, je bis zu 10 Minuten Ton.
