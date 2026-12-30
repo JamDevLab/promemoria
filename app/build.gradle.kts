@@ -100,6 +100,6 @@ dependencies {
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
     // Renders the screenshots on the JVM (see DesignShotsTest).
     testImplementation("io.github.takahirom.roborazzi:roborazzi:1.81.0")
-    testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.81.0")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.84.0")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
