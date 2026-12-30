@@ -251,7 +251,7 @@ private fun BackupPage(m: AppModel, back: () -> Unit) {
     val csv = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("text/csv")) { uri ->
         if (uri != null) runCatching { ctx.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(("\uFEFF" /* tells Excel the file is UTF-8, else umlauts break */ + de.jamdevlab.promemoria.core.Csv.history(m.reminders, m.log, java.time.ZoneId.systemDefault(), java.time.ZonedDateTime.now(), csvHeader) { s -> csvStatus[s.ordinal] }).toByteArray()) } }
             .onSuccess { android.widget.Toast.makeText(ctx, R.string.csv_saved, android.widget.Toast.LENGTH_SHORT).show() }
-            .onFailure { android.widget.Toast.makeText(ctx, R.string.backup_failed, android.widget.Toast.LENGTH_LONG).show() }
+            .onFailure { android.widget.Toast.makeText(ctx, R.string.csv_failed, android.widget.Toast.LENGTH_LONG).show() }
     }
     // "wt": replacing a longer file would otherwise leave its old end behind and break the backup.
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -267,7 +267,7 @@ private fun BackupPage(m: AppModel, back: () -> Unit) {
             confirmButton = { TextButton({
                 runCatching { m.import(ctx.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }) }
                     .onSuccess { Toast.makeText(ctx, ctx.resources.getQuantityString(R.plurals.backup_imported, it, it), Toast.LENGTH_SHORT).show() }
-                    .onFailure { Toast.makeText(ctx, R.string.backup_failed, Toast.LENGTH_LONG).show() }
+                    .onFailure { Toast.makeText(ctx, R.string.import_failed, Toast.LENGTH_LONG).show() }
                 importUri = null
             }) { Text(stringResource(R.string.backup_import), color = c.red) } },
             dismissButton = { TextButton({ importUri = null }) { Text(stringResource(R.string.btn_cancel)) } },

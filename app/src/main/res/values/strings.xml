@@ -112,6 +112,8 @@
     <string name="backup_import">Import</string>
     <string name="backup_saved">Backup saved</string>
     <string name="backup_failed">Backup failed</string>
+    <string name="import_failed">Importing the backup failed</string>
+    <string name="csv_failed">CSV export failed</string>
     <plurals name="backup_imported">
         <item quantity="one">%d reminder imported</item>
         <item quantity="other">%d reminders imported</item>

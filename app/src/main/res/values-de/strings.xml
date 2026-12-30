@@ -112,6 +112,8 @@
     <string name="backup_import">Importieren</string>
     <string name="backup_saved">Sicherung gespeichert</string>
     <string name="backup_failed">Sicherung fehlgeschlagen</string>
+    <string name="import_failed">Import der Sicherung fehlgeschlagen</string>
+    <string name="csv_failed">CSV-Export fehlgeschlagen</string>
     <plurals name="backup_imported">
         <item quantity="one">%d Erinnerung importiert</item>
         <item quantity="other">%d Erinnerungen importiert</item>
