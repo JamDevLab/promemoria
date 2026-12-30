@@ -1,0 +1,20 @@
+<p><b>ProMemoria</b> erinnert dich an Aufgaben und Medikamente, einmalig oder nach Plan. Die App klingelt wie ein Wecker, bis du antwortest. Der Sperrbildschirm zeigt nichts Privates, solange du es nicht erlaubst.</p>
+
+<p><b>Funktionen</b></p>
+<ul>
+<li>Einmalige, tägliche, monatliche und jährliche Erinnerungen, an bestimmten Wochentagen oder alle paar Tage, mit mehreren Uhrzeiten pro Tag</li>
+<li>Vollbild-Alarm oder einfache Benachrichtigung, wiederholt bis zur Bestätigung</li>
+<li>Eigener Ton pro Erinnerung oder nur Vibration</li>
+<li>Medikamente: Dosis, Vorrat mit Nachfüll-Warnung, nächste Einnahme eine feste Zahl von Stunden nach der letzten</li>
+<li>Pause bis zu einem Datum, Ersatzname für den Sperrbildschirm</li>
+<li>Verlauf mit Quote, Serie und durchsuchbarer Liste aller Einträge, CSV-Export</li>
+<li>Vorlagen mit eigenen Feldern, drei Startbildschirm-Widgets, App-Kurzbefehle</li>
+<li>Sicherung in eine Datei und Import auf einem neuen Handy</li>
+<li>Helles und dunkles Design, Deutsch und Englisch</li>
+</ul>
+
+<p>Keine Internet-Berechtigung, kein Konto, keine Werbung, kein Tracking.</p>
+
+<p>ProMemoria ist eine Erinnerungshilfe und kein Medizinprodukt. Verlass dich bei wichtigen Medikamenten nicht allein darauf.</p>
+
+<p>Freie Software unter Apache-2.0.</p>

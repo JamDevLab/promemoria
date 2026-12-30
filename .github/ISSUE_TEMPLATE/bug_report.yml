@@ -1,0 +1,50 @@
+name: Fehler melden (Bug report)
+description: Etwas funktioniert nicht wie erwartet / Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sicherheitslücken bitte privat melden (siehe SECURITY.md). Keine echten Daten, Passwörter oder Tokens in Logs. / Please report security issues privately (see SECURITY.md). No real data, passwords or tokens in logs.
+  - type: textarea
+    id: what
+    attributes:
+      label: Was ist passiert? (What happened?)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte zum Nachstellen (Steps to reproduce)
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Was hast du erwartet? (Expected behavior)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App-Version
+      description: "Settings → About, or the version in the APK file name"
+      placeholder: z. B. 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Umgebung (Environment)
+      description: "Android version, phone model, battery saver or vendor skin (MIUI, One UI, ...)"
+      placeholder: "z. B. Android 16, Pixel 8, Akku-Optimierung aus"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs oder Screenshots (optional)
+      render: shell

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="new" android:enabled="true" android:icon="@drawable/shortcut_new" android:shortcutShortLabel="@string/sc_new" android:shortcutLongLabel="@string/sc_new_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="de.jamdevlab.promemoria" android:targetClass="de.jamdevlab.promemoria.ui.MainActivity">
+            <extra android:name="de.jamdevlab.promemoria.SHORTCUT" android:value="new" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="today" android:enabled="true" android:icon="@drawable/shortcut_today" android:shortcutShortLabel="@string/nav_today" android:shortcutLongLabel="@string/nav_today">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="de.jamdevlab.promemoria" android:targetClass="de.jamdevlab.promemoria.ui.MainActivity">
+            <extra android:name="de.jamdevlab.promemoria.SHORTCUT" android:value="today" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="history" android:enabled="true" android:icon="@drawable/shortcut_history" android:shortcutShortLabel="@string/nav_history" android:shortcutLongLabel="@string/nav_history">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="de.jamdevlab.promemoria" android:targetClass="de.jamdevlab.promemoria.ui.MainActivity">
+            <extra android:name="de.jamdevlab.promemoria.SHORTCUT" android:value="history" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="stock" android:enabled="true" android:icon="@drawable/shortcut_stock" android:shortcutShortLabel="@string/stock_title" android:shortcutLongLabel="@string/stock_title">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="de.jamdevlab.promemoria" android:targetClass="de.jamdevlab.promemoria.ui.MainActivity">
+            <extra android:name="de.jamdevlab.promemoria.SHORTCUT" android:value="stock" />
+        </intent>
+    </shortcut>
+</shortcuts>

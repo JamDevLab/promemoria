@@ -1,0 +1,29 @@
+# Changelog
+
+**English** · [Deutsch](CHANGELOG.de.md)
+
+All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-30
+
+First public release.
+
+### Added
+
+- Reminders for tasks and medication: one-off, daily, on weekdays, monthly, yearly or every n days, weeks or months, with several times per day and an optional end date.
+- Full-screen alarm or plain notification, repeated until confirmed, with escalation from notification to alarm. Own sound per reminder, or vibration only.
+- Alarms are planned again after a reboot, an app update and a change of clock or time zone. The Reliability page shows missing permissions and has a test alarm.
+- Medication: dose, stock with refill warning and pack sizes, next dose a set number of hours after confirmation.
+- Single entries can be postponed, skipped or changed (time, dose, amount, note); extra entries count for the stock but not for the rate.
+- Pause until a date, archive, and "Use again" for finished reminders.
+- History with rate, streak, average delay and month view, a searchable list of all entries, and CSV export.
+- Templates with custom fields and ready-made examples such as birthday, car inspection and appointment.
+- Three home screen widgets and launcher shortcuts.
+- Lock screen shows no details by default; cover name per reminder.
+- Backup of reminders, history, templates and settings to a JSON file, with import.
+- Light, dark and system theme with preset or own colors, screen reader support, English and German.
+
+[Unreleased]: https://github.com/JamDevLab/promemoria/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/JamDevLab/promemoria/releases/tag/v0.1.0

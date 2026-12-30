@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: data may move to a new phone by cable/wireless transfer, but never to cloud backup.
+     The app keeps everything in device-protected storage, which has its own device_* domains. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" />
+        <exclude domain="file" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
+        <exclude domain="device_root" />
+        <exclude domain="device_file" />
+        <exclude domain="device_database" />
+        <exclude domain="device_sharedpref" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="device_file" path="." />
+        <include domain="device_sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older: only device-to-device transfer, no cloud backup. -->
+<full-backup-content>
+    <include domain="device_file" path="." requireFlags="deviceToDeviceTransfer" />
+    <include domain="device_sharedpref" path="." requireFlags="deviceToDeviceTransfer" />
+</full-backup-content>
