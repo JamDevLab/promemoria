@@ -236,6 +236,47 @@ class EngineTest {
         assertEquals(ms(now.minusHours(1)), store.pending(r.id)?.scheduledAt)
     }
 
+    @Test fun laterMissedTimeRingsAlthoughAnEarlierOneIsOpen() {
+        val early = now.minusMinutes(20); val late = now.minusMinutes(5)
+        val r = store.save(Reminder(title = "A", times = listOf(clock(early), clock(late)), startDate = LocalDate.now().minusDays(3)))
+        store.setPending(Pending(r.id, ms(early)))
+        de.jamdevlab.promemoria.data.Prefs(ctx).lastSeen = ms(now.minusMinutes(10)) // phone off in between
+        Engine.catchUp(ctx)
+        assertEquals(ms(late), store.pending(r.id)?.scheduledAt)
+        // The earlier time came back after the later one: that one was already shown and must not ring again.
+        store.setPending(Pending(r.id, ms(early), since = ms(now)))
+        de.jamdevlab.promemoria.data.Prefs(ctx).lastSeen = ms(now.minusMinutes(10))
+        Engine.catchUp(ctx)
+        assertEquals(ms(early), store.pending(r.id)?.scheduledAt)
+    }
+
+    /** What is left after "force stop" and opening the app: the time of the planned repeat, relative to now. */
+    private fun nagAfterForceStop(r: Reminder, p: Pending): Long? {
+        store.setPending(p)
+        val am = org.robolectric.Shadows.shadowOf(ctx.getSystemService(android.app.AlarmManager::class.java))
+        while (am.nextScheduledAlarm != null) Unit
+        val t = System.currentTimeMillis()
+        Engine.resume(ctx)
+        return am.scheduledAlarms.singleOrNull { org.robolectric.Shadows.shadowOf(it.operation).savedIntent.action == ACTION_NAG }?.let { it.triggerAtMs - t }
+    }
+
+    @Test fun forceStopDoesNotSilenceSnoozesAndRepeats() {
+        val min = 60_000L
+        val r = store.save(Reminder(title = "A", alert = Alert.NOTIFICATION, nagMinutes = 10, escalateMinutes = 15))
+        val t = System.currentTimeMillis()
+        fun near(expected: Long, actual: Long?) = assertTrue("$expected, was $actual", actual != null && kotlin.math.abs(actual - expected) < 3_000)
+        near(30 * min, nagAfterForceStop(r, Pending(r.id, t - 5 * min, snoozedUntil = t + 30 * min)))
+        near(5_000, nagAfterForceStop(r, Pending(r.id, t - 60 * min, snoozedUntil = t - 5 * min))) // ended meanwhile
+        near(6 * min, nagAfterForceStop(r, Pending(r.id, t - 4 * min))) // opening the app does not push it back
+        near(1 * min, nagAfterForceStop(r, Pending(r.id, t - 14 * min))) // escalation comes first
+        near(3 * min, nagAfterForceStop(r, Pending(r.id, t - 17 * min))) // past escalation does not ring again
+        assertNull(nagAfterForceStop(r, Pending(r.id, t - 5 * min, nagCount = Engine.MAX_NAGS)))
+        store.postpone(Pending(r.id, t, snoozedUntil = t + 20 * min))
+        Engine.resume(ctx)
+        val am = org.robolectric.Shadows.shadowOf(ctx.getSystemService(android.app.AlarmManager::class.java))
+        assertEquals(1, am.scheduledAlarms.count { org.robolectric.Shadows.shadowOf(it.operation).savedIntent.action == ACTION_POSTPONED })
+    }
+
     @Test fun editingKeepsTheSnoozeButPausingEndsTheAlert() {
         val at = now.minusHours(1)
         val r = store.save(Reminder(title = "Med", kind = Kind.MEDICATION, stock = 3, times = listOf(clock(at)), startDate = LocalDate.now().minusDays(3)))

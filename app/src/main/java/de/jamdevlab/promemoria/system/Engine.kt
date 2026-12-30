@@ -22,6 +22,8 @@ object Engine {
     /** Re-alert at most this often per occurrence (10 min x 12 = 2 h), then the notification just stays. */
     const val MAX_NAGS = 12
     private const val COME_BACK_MS = 15 * 60_000L
+    /** Long enough for the alarm that started this process to run first and replace the planned one. */
+    private const val RESUME_MS = 5_000L
 
     /** [since] = end of a postponement, from which the escalation counts. */
     fun fire(ctx: Context, id: Long, scheduledAt: Long, since: Long = 0) {
@@ -72,7 +74,8 @@ object Engine {
         store.setPending(p.copy(nagCount = p.nagCount + 1, snoozedUntil = 0))
         Notifier.show(ctx, r, p.scheduledAt)
         val now = System.currentTimeMillis()
-        r.nextNagAt(p.escalateBase, now)?.let { Scheduler(ctx, store).scheduleNag(id, it, p.scheduledAt) }
+        val scheduler = Scheduler(ctx, store)
+        r.nextNagAt(p.escalateBase, now)?.let { scheduler.scheduleNag(id, it, p.scheduledAt) } ?: scheduler.cancelNag(id)
     }
 
     /**
@@ -247,7 +250,7 @@ object Engine {
         val since = prefs.lastSeen
         val log = store.log()
         for (r in store.reminders()) {
-            if (!r.enabled || r.afterConfirmHours > 0 || store.pending(r.id) != null) continue
+            if (!r.enabled || r.afterConfirmHours > 0) continue
             val missed = listOf(now.toLocalDate().minusDays(1), now.toLocalDate())
                 .flatMap { Schedule.occurrences(r, it, now.zone) }
                 .map { it.toInstant().toEpochMilli() }
@@ -255,9 +258,34 @@ object Engine {
                 .maxOrNull() ?: continue
             // Judged by the newest one only: an older ignored time must not ring again once a later one was answered.
             if (missed <= since || log.answer(r.id, missed) != null) continue // a postponed one is held back in fire()
+            // An older open alert must not hide a newer missed one, unless it came back later than that (end of a postponement).
+            val open = store.pending(r.id)
+            if (open != null && (open.scheduledAt >= missed || (open.snoozedUntil == 0L && open.since >= missed))) continue
             fire(ctx, r.id, missed)
         }
         prefs.lastSeen = System.currentTimeMillis()
+    }
+
+    /** Plans snoozes and repeats of open alerts again; "force stop" and a withdrawn exact-alarm permission delete them. */
+    fun resume(ctx: Context) {
+        val store = Store.of(ctx)
+        val scheduler = Scheduler(ctx, store)
+        val now = System.currentTimeMillis()
+        for (p in store.pending()) {
+            val r = store.reminder(p.reminderId) ?: continue
+            if (!r.enabled) continue
+            val step = r.nagMinutes * 60_000L
+            val at = when {
+                p.snoozedUntil > now -> p.snoozedUntil
+                p.snoozedUntil > 0 -> now + RESUME_MS // the snooze ended while no alarm could ring
+                p.nagCount >= MAX_NAGS -> null
+                // Counted from the alert, not from now: otherwise every start of the app would push the repeat back.
+                else -> listOfNotNull(r.nextNagAt(p.escalateBase, now), if (step > 0) now + step - Math.floorMod(now - p.escalateBase, step) else null)
+                    .minOrNull()?.coerceAtLeast(now + RESUME_MS)
+            }
+            if (at != null) scheduler.scheduleNag(r.id, at, p.scheduledAt)
+        }
+        store.postponed().map { it.reminderId }.distinct().forEach(scheduler::schedulePostponed)
     }
 
     /** After reboot, app update or clock/time zone change: re-plan everything; [repost] also re-shows open alerts (boot/update only). */
@@ -269,10 +297,13 @@ object Engine {
         scheduler.rescheduleAll()
         store.postponed().map { it.reminderId }.distinct().forEach { firePostponed(ctx, it) }
         store.reminders().forEach { r -> if (r.endDate?.isBefore(LocalDate.now()) == true) noticeEnd(ctx, r, quiet = true) } // runs at night
-        if (!repost) return
+        if (!repost) return resume(ctx)
         for (p in store.pending()) {
             val r = store.reminder(p.reminderId) ?: continue
-            if (p.snoozedUntil <= System.currentTimeMillis()) Notifier.show(ctx, r, p.scheduledAt)
+            if (p.snoozedUntil <= System.currentTimeMillis()) {
+                if (p.snoozedUntil > 0) store.setPending(p.copy(snoozedUntil = 0)) // rings now, so resume() must not ring it again
+                Notifier.show(ctx, r, p.scheduledAt)
+            }
             planNag(ctx, r, p)
         }
     }
